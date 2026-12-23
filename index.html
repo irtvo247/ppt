@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vật lý 12 - Bài 6: Chụp X-quang & Chụp cắt lớp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #0a0e1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+        .slide {
+            width: 100%;
+            max-width: 1100px;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, #111827 0%, #1a2332 100%);
+            border-radius: 24px;
+            border: 1px solid #2a3a5a;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            margin-bottom: 2rem;
+            padding: 3rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            color: #e5e9f0;
+        }
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, #3b82f6, #06b6d4);
+        }
+        .slide-number {
+            position: absolute;
+            bottom: 1.2rem;
+            right: 1.8rem;
+            font-size: 0.85rem;
+            color: #4a5a7a;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #93c5fd;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #1e3a5f;
+            padding-bottom: 0.6rem;
+        }
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #67e8f9;
+            margin-bottom: 0.8rem;
+        }
+        p, li {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+        ul, ol {
+            padding-left: 2rem;
+            margin: 0.8rem 0;
+        }
+        li {
+            margin-bottom: 0.6rem;
+        }
+        .subtitle {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            font-weight: 400;
+            margin-top: 0.5rem;
+        }
+        .highlight {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+        .formula {
+            background: #0f172a;
+            border: 1px solid #1e3a5f;
+            border-radius: 12px;
+            padding: 1.2rem 1.8rem;
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            color: #a5f3fc;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .card {
+            background: rgba(30, 58, 95, 0.4);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid #1e3a5f;
+        }
+        .card h3 {
+            margin-bottom: 0.8rem;
+        }
+        .tag {
+            display: inline-block;
+            background: #1e3a5f;
+            color: #67e8f9;
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .big-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #22d3ee;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 1.15rem;
+        }
+        .comparison-table th {
+            background: #1e3a5f;
+            color: #93c5fd;
+            padding: 0.9rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            padding: 0.9rem;
+            border-bottom: 1px solid #1e3a5f;
+            color: #cbd5e1;
+        }
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        .icon-placeholder {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .center-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        .footer-note {
+            font-size: 1rem;
+            color: #64748b;
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SLIDE 1: TRANG BÌA -->
+<div class="slide">
+    <div class="center-content">
+        <h1>Chụp X-quang & Chụp cắt lớp</h1>
+        <p class="subtitle">Vật lý 12 — Bài 6: Ứng dụng của tia X trong chẩn đoán hình ảnh</p>
+        <div style="margin-top: 2rem;">
+            <span class="tag">Nguyên lý vật lý</span>
+            <span class="tag">Cấu tạo thiết bị</span>
+            <span class="tag">Ứng dụng lâm sàng</span>
+            <span class="tag">An toàn bức xạ</span>
+        </div>
+    </div>
+    <span class="slide-number">01 / 30</span>
+</div>
+
+<!-- SLIDE 2: MỤC LỤC -->
+<div class="slide">
+    <h2>Nội dung trình bày</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3>Phần 1: Cơ sở vật lý</h3>
+            <ul>
+                <li>Tia X là gì?</li>
+                <li>Cơ chế tạo tia X</li>
+                <li>Tương tác với vật chất</li>
+                <li>Định luật suy giảm</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Phần 2: Kỹ thuật chụp</h3>
+            <ul>
+                <li>Chụp X-quang thường quy</li>
+                <li>Nguyên lý chụp cắt lớp (CT)</li>
+                <li>Cấu tạo ống tia X</li>
+                <li>Hệ thống detector</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Phần 3: Ứng dụng & An toàn</h3>
+            <ul>
+                <li>Chẩn đoán lâm sàng</li>
+                <li>So sánh X-quang và CT</li>
+                <li>Liều bức xạ</li>
+                <li>Nguyên tắc bảo vệ</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Phần 4: Tổng kết</h3>
+            <ul>
+                <li>Sơ đồ tư duy</li>
+                <li>Câu hỏi ôn tập</li>
+                <li>Liên hệ thực tế</li>
+            </ul>
+        </div>
+    </div>
+    <span class="slide-number">02 / 30</span>
+</div>
+
+<!-- SLIDE 3: TIA X LÀ GÌ -->
+<div class="slide">
+    <h2>Tia X: Khái niệm cơ bản</h2>
+    <p>Tia X là <span class="highlight">bức xạ điện từ</span> có bước sóng ngắn, năng lượng cao, nằm giữa tia gamma và tia tử ngoại.</p>
+    <div class="grid-2" style="margin-top: 1.5rem;">
+        <div class="card">
+            <h3>Đặc điểm vật lý</h3>
+            <ul>
+                <li>Bước sóng: ~0,01 – 10 nm</li>
+                <li>Tần số: 3×10¹⁶ – 3×10¹⁹ Hz</li>
+                <li>Năng lượng photon: 100 eV – 100 keV</li>
+                <li>Tốc độ: c = 3×10⁸ m/s</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Tính chất nổi bật</h3>
+            <ul>
+                <li>Khả năng <span class="highlight">xuyên thấu</span> cao</li>
+                <li>Gây <span class="highlight">ion hóa</span> vật chất</li>
+                <li>Phát huỳnh quang một số chất</li>
+                <li>Gây hiệu ứng quang điện</li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">Phát hiện bởi Wilhelm Röntgen năm 1895 — giải Nobel Vật lý đầu tiên (1901)</p>
+    <span class="slide-number">03 / 30</span>
+</div>
+
+<!-- SLIDE 4: CƠ CHẾ TẠO TIA X -->
+<div class="slide">
+    <h2>Cơ chế tạo tia X trong ống phát</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3>Bức xạ hãm (Bremsstrahlung)</h3>
+            <p>Electron bị <span class="highlight">hãm đột ngột</span> khi va chạm với hạt nhân nguyên tử kim loại nặng.</p>
+            <p>→ Phát ra photon có năng lượng liên tục.</p>
+            <div class="formula">hν = E<sub>động</sub> ban đầu − E<sub>động</sub> sau</div>
+        </div>
+        <div class="card">
+            <h3>Bức xạ đặc trưng</h3>
+            <p>Electron bứt <span class="highlight">electron lớp trong</span>, electron lớp ngoài nhảy vào lấp chỗ trống.</p>
+            <p>→ Phát photon có năng lượng gián đoạn, đặc trưng cho kim loại bia.</p>
+            <div class="formula">hν = E<sub>K</sub> − E<sub>L</sub> (vạch Kα)</div>
+        </div>
+    </div>
+    <p style="margin-top: 1rem;">Hiệu suất tạo tia X rất thấp: <span class="highlight">>99%</span> năng lượng electron chuyển thành nhiệt [citation:9].</p>
+    <span class="slide-number">04 / 30</span>
+</div>
+
+<!-- SLIDE 5: BƯỚC SÓNG GIỚI HẠN -->
+<div class="slide">
+    <h2>Bước sóng giới hạn (λ<sub>min</sub>)</h2>
+    <p>Khi electron mất toàn bộ động năng vào một photon duy nhất:</p>
+    <div class="formula">eU = hc / λ<sub>min</sub>  →  λ<sub>min</sub> = hc / (eU)</div>
+    <div class="grid-2" style="margin-top: 1.5rem;">
+        <div class="card">
+            <h3>Ý nghĩa</h3>
+            <ul>
+                <li>λ<sub>min</sub> chỉ phụ thuộc <span class="highlight">hiệu điện thế U</span></li>
+                <li>Không phụ thuộc kim loại bia</li>
+                <li>Bằng chứng cho tính <span class="highlight">lượng tử</span> của tia X</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Ví dụ tính toán</h3>
+            <p>Với U = 100 kV:</p>
+            <div class="formula">λ<sub>min</sub> ≈ 0,0124 nm</div>
+            <p>Năng lượng photon cực đại: 100 keV</p>
+        </div>
+    </div>
+    <span class="slide-number">05 / 30</span>
+</div>
+
+<!-- SLIDE 6: TƯƠNG TÁC VỚI VẬT CHẤT -->
+<div class="slide">
+    <h2>Tia X tương tác với vật chất</h2>
+    <p>Khi đi qua cơ thể, tia X bị <span class="highlight">suy giảm</span> do ba cơ chế chính:</p>
+    <div class="grid-2" style="margin-top: 1rem;">
+        <div class="card">
+            <h3>1. Hiệu ứng quang điện</h3>
+            <p>Photon bị hấp thụ hoàn toàn, bứt electron lớp trong.</p>
+            <p><span class="tag">Chiếm ưu thế</span> ở năng lượng thấp, nguyên tử số cao (xương).</p>
+        </div>
+        <div class="card">
+            <h3>2. Tán xạ Compton</h3>
+            <p>Photon mất một phần năng lượng, đổi hướng.</p>
+            <p><span class="tag">Chiếm ưu thế</span> ở mô mềm, năng lượng trung bình.</p>
+        </div>
+        <div class="card">
+            <h3>3. Tán xạ Rayleigh</h3>
+            <p>Photon đổi hướng, không mất năng lượng.</p>
+            <p>Đóng góp nhỏ, chủ yếu ở năng lượng thấp.</p>
+        </div>
+        <div class="card">
+            <h3>Hệ quả</h3>
+            <p>Mức độ suy giảm phụ thuộc <span class="highlight">số nguyên tử Z</span> và <span class="highlight">mật độ</span> mô.</p>
+            <p>→ Tạo ra <span class="highlight">độ tương phản</span> hình ảnh.</p>
+        </div>
+    </div>
+    <span class="slide-number">06 / 30</span>
+</div>
+
+<!-- SLIDE 7: ĐỊNH LUẬT SUY GIẢM -->
+<div class="slide">
+    <h2>Định luật suy giảm Beer–Lambert</h2>
+    <div class="formula">I = I₀ · e<sup>−μx</sup></div>
+    <p>Trong đó: I₀ cường độ ban đầu, I cường độ sau khi qua bề dày x, μ hệ số suy giảm tuyến tính.</p>
+    <div class="grid-2" style="margin-top: 1.5rem;">
+        <div class="card">
+            <h3>Hệ số suy giảm μ</h3>
+            <p>μ = μ<sub>quang điện</sub> + μ<sub>Compton</sub> + μ<sub>Rayleigh</sub></p>
+            <p>Phụ thuộc: năng lượng photon, Z, mật độ vật liệu.</p>
+        </div>
+        <div class="card">
+            <h3>Ứng dụng trong chẩn đoán</h3>
+            <ul>
+                <li>Xương (Z cao) → μ lớn → <span class="highlight">trắng</span> trên phim</li>
+                <li>Mô mềm → μ trung bình → <span class="highlight">xám</span></li>
+                <li>Không khí → μ nhỏ → <span class="highlight">đen</span></li>
+            </ul>
+        </div>
+    </div>
+    <span class="slide-number">07 / 30</span>
+</div>
+
+<!-- SLIDE 8: CẤU TẠO ỐNG TIA X -->
+<div class="slide">
+    <h2>Cấu tạo ống tia X (X-ray tube)</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3>Cathode (âm cực)</h3>
+            <ul>
+                <li>Dây tóc <span class="highlight">vonfram</span> (nhiệt độ nóng chảy 3380°C)</li>
+                <li>Được nung nóng → phát electron (phát xạ nhiệt)</li>
+                <li>Cốc hội tụ (focusing cup) định hướng chùm electron</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Anode (dương cực)</h3>
+            <ul>
+                <li>Bia <span class="highlight">vonfram</span> gắn trên đế đồng</li>
+                <li>Nhận electron, tạo tia X + nhiệt</li>
+                <li>Anode quay (rotating anode) phân tán nhiệt</li>
+            </ul>
+        </div>
+    </div>
+    <div class="card" style="margin-top: 1rem;">
+        <h3>Điều kiện hoạt động</h3>
+        <p>Ống được <span class="highlight">hút chân không</span> cao (~10⁻⁶ mmHg) để electron không va chạm phân tử khí [citation:12].</p>
+        <p>Hiệu điện thế gia tốc: <span class="highlight">40 – 150 kV</span> tùy ứng dụng.</p>
+    </div>
+    <span class="slide-number">08 / 30</span>
+</div>
+
+<!-- SLIDE 9: NGUYÊN LÝ CHỤP X-QUANG -->
+<div class="slide">
+    <h2>Nguyên lý chụp X-quang thường quy</h2>
+    <div class="center-content" style="height: auto;">
+        <p style="font-size: 1.4rem; text-align: center; margin-bottom: 1.5rem;">Bệnh nhân đặt giữa <span class="highlight">nguồn tia X</span> và <span class="highlight">detector</span> (phim hoặc cảm biến số).</p>
+    </div>
+    <div class="grid-2">
+        <div class="card">
+            <h3>Quá trình tạo ảnh</h3>
+            <ol>
+                <li>Tia X phát ra từ ống</li>
+                <li>Xuyên qua cơ thể, bị suy giảm khác nhau</li>
+                <li>Detector ghi nhận cường độ còn lại</li>
+                <li>Tạo ảnh <span class="highlight">2D</span> (bóng chiếu)</li>
+            </ol>
+        </div>
+        <div class="card">
+            <h3>Đặc điểm ảnh</h3>
+            <ul>
+                <li>Ảnh <span class="highlight">tổng hợp</span> theo chiều sâu</li>
+                <li>Độ phân giải cao, nhanh</li>
+                <li>Phù hợp: xương, phổi, dị vật</li>
+                <li>Hạn chế: mô mềm chồng lấp</li>
+            </ul>
+        </div>
+    </div>
+    <span class="slide-number">09 / 30</span>
+</div>
+
+<!-- SLIDE 10: CHỤP CẮT LỚP LÀ GÌ -->
+<div class="slide">
+    <h2>Chụp cắt lớp (CT): Khái niệm</h2>
+    <p><span class="highlight">Computed Tomography</span> — kết hợp tia X với xử lý máy tính để tạo ảnh <span class="highlight">mặt cắt ngang</span> cơ thể.</p>
+    <div class="grid-2" style="margin-top: 1.5rem;">
+        <div class="card">
+            <h3>Đặc trưng</h3>
+            <ul>
+                <li>Nguồn tia X <span class="highlight">quay quanh</span> bệnh nhân</li>
+                <li>Detector thu nhận từ nhiều góc độ</li>
+                <li>Tái tạo ảnh <span class="highlight">3D</span> từ các lát cắt</li>
+                <li>Loại bỏ chồng lấp mô</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Lịch sử</h3>
+            <p>Giới thiệu những năm <span class="highlight">1970</span>.</p>
+            <p>Godfrey Hounsfield & Allan Cormack — giải Nobel Y học 1979.</p>
+            <p>Ngày nay: CT đa dãy (multi-slice) với hàng trăm detector.</p>
+        </div>
+    </div>
+    <span class="slide-number">10 / 30</span>
+</div>
+
+<!-- SLIDE 11: NGUYÊN LÝ CT -->
+<div class="slide">
+    <h2>Nguyên lý tái tạo ảnh CT</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3>Thu thập dữ liệu</h3>
+            <ul>
+                <li>Tia X quay <span class="highlight">360°</span> quanh bệnh nhân</li>
+                <li>Ghi nhận hàng nghìn <span class="highlight">profile suy giảm</span></li>
+                <li>Mỗi góc cho một phép chiếu</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Tái tạo ảnh</h3>
+            <ul>
+                <li>Thuật toán <span class="highlight">Filtered Back Projection</span></li>
+                <li>Hoặc <span class="highlight">Iterative Reconstruction</span></li>
+                <li>Kết quả: ảnh lát cắt có giá trị HU</li>
+            </ul>
+        </div>
+    </div>
+    <div class="formula" style="margin-top: 1.5rem;">Giá trị CT (HU) = 1000 × (μ<sub>mô</sub> − μ<sub>nước</sub>) / μ<sub>nước</sub></div>
+    <p style="margin-top: 0.8rem;">Nước = 0 HU, Không khí = −1000 HU, Xương đặc ≈ +1000 HU.</p>
+    <span class="slide-number">11 / 30</span>
+</div>
+
+<!-- SLIDE 12: CẤU TẠO MÁY CT -->
+<div class="slide">
+    <h2>Cấu tạo hệ thống CT</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3>Thành phần chính</h3>
+            <ul>
+                <li><span class="highlight">Ống tia X</span> công suất lớn, tiêu cự nhỏ</li>
+                <li><span class="highlight">Dãy detector</span> (hàng nghìn phần tử)</li>
+                <li>Hệ cơ khí quay (gantry)</li>
+                <li>Máy tính tái tạo ảnh</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Đặc điểm kỹ thuật</h3>
+            <ul>
+                <li>Ống X-quang chịu <span class="highlight">nhiệt lớn</span></li>
+                <li>Detector: scintillator + photodiode</li>
+                <li>Tốc độ quay: < 0,5 giây/vòng</li>
+                <li>Bước lát cắt: 0,5 – 10 mm</li>
+            </ul>
+        </div>
+    </div>
+    <span class="slide-number">12 / 30</span>
+</div>
+
+<!-- SLIDE 13: SO SÁNH X-QUANG VÀ CT -->
+<div class="slide">
+    <h2>So sánh X-quang thường quy và CT</h2>
+    <table class="comparison-table">
+        <tr>
+            <th>Tiêu chí</th>
+            <th>X-quang thường quy</th>
+            <th>Chụp cắt lớp (CT)</th>
+        </tr>
+        <tr>
+            <td>Nguyên lý</td>
+            <td>Chiếu 2D, một góc</td>
+            <td>Quét nhiều góc, tái tạo 3D</td>
+        </tr>
+        <tr>
+            <td>Thông tin</td>
+            <td>Chồng lấp theo chiều sâu</td>
+            <td>Lát cắt riêng biệt, không chồng lấp</td>
+        </tr>
+        <tr>
+            <td>Liều bức xạ</td>
+            <td>Thấp (ví dụ: X-quang ngực ~0,1 mSv)</td>
+            <td>Cao hơn (CT ngực ~5–7 mSv) [citation:8]</td>
+        </tr>
+        <tr>
+            <td>Thời gian</td>
+            <td>Vài giây</td>
+            <td>Vài giây đến dưới 1 phút</td>
+        </tr>
+        <tr>
+            <td>Ứng dụng chính</td>
+            <td>Xương, phổi, dị vật</td>
+            <td>Mô mềm, não, ổ bụng, chấn thương</td>
+        </tr>
+    </table>
+    <span class="slide-number">13 / 30</span>
+</div>
+
+<!-- SLIDE 14: ỨNG DỤNG X-QUANG -->
+<div class="slide">
+    <h2>Ứng dụng lâm sàng của X-quang</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3>Chẩn đoán</h3>
+            <ul>
+                <li>Phát hiện <span class="highlight">gãy xương</span>, trật khớp</li>
+                <li>Viêm phổi, lao phổi</li>
+                <li>Dị vật trong cơ thể</li>
+                <li>U xương, vôi hóa</li>
+                <li>Nhũ ảnh (mammography)</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Can thiệp & điều trị</h3>
+            <ul>
+                <li>Chụp mạch máu (angiography)</li>
+                <li>Đặt stent, nong mạch</li>
+                <li>Xạ trị ung thư (năng lượng cao)</li>
+                <li>Kiểm tra trong phẫu thuật</li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">X-quang là kỹ thuật chẩn đoán hình ảnh lâu đời nhất, vẫn được sử dụng hàng ngày sau hơn 120 năm [citation:8].</p>
+    <span class="slide-number">14 / 30</span>
+</div>
+
+<!-- SLIDE 15: ỨNG DỤNG CT -->
+<div class="slide">
+    <h2>Ứng dụng lâm sàng của CT</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3>Thần kinh</h3>
+            <ul>
+                <li>Chấn thương sọ não, xuất huyết</li>
+                <li>Đột quỵ (phân biệt nhồi máu/xuất huyết)</li>
+                <li>U não</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Ngực – Bụng – Chậu</h3>
+            <ul>
+                <li>Chấn thương đa cơ quan</li>
+                <li>U phổi, u gan, u tụy</li>
+                <li>Viêm ruột thừa, tắc ruột</li>
+                <li>Đánh giá sau mổ</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Cơ xương</h3>
+            <ul>
+                <li>Gãy xương phức tạp</li>
+                <li>Thoát vị đĩa đệm</li>
+                <li>U xương</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Mạch máu (CT angiography)</h3>
+            <ul>
+                <li>Phình động mạch chủ</li>
+                <li>Thuyên tắc phổi</li>
+                <li>Hẹp động mạch vành</li>
+            </ul>
+        </div>
+    </div>
+    <span class="slide-number">15 / 30</span>
+</div>
+
+<!-- SLIDE 16: LIỀU BỨC XẠ -->
+<div class="slide">
+    <h2>Liều bức xạ: So sánh</h2>
+    <table class="comparison-table">
+        <tr>
+            <th>Kỹ thuật</th>
+            <th>Liều hiệu dụng (ước tính)</th>
+        </tr>
+        <tr>
+            <td>X-quang ngực</td>
+            <td>~0,1 mSv (tương đương chuyến bay xuyên Đại Tây Dương) [citation:8]</td>
+        </tr>
+        <tr>
+            <td>X-quang chi</td>
+            <td>~0,001 mSv</td>
+        </tr>
+        <tr>
+            <td>CT đầu</td>
+            <td>~2 mSv</td>
+        </tr>
+        <tr>
+            <td>CT ngực</td>
+            <td>~5–7 mSv</td>
+        </tr>
+        <tr>
+            <td>CT bụng – chậu</td>
+            <td>~10 mSv</td>
+        </tr>
+        <tr>
+            <td>Phơi nhiễm tự nhiên/năm</td>
+            <td>~2–3 mSv</td>
+        </tr>
+    </table>
+    <p class="footer-note">Liều CT cao hơn X-quang thường quy nhưng vẫn trong ngưỡng an toàn khi có chỉ định y khoa [citation:8][citation:13].</p>
+    <span class="slide-number">16 / 30</span>
+</div>
+
+<!-- SLIDE 17: RỦI RO BỨC XẠ -->
+<div class="slide">
+    <h2>Rủi ro của bức xạ ion hóa</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3>Cơ chế tổn thương</h3>
+            <ul>
+                <li>Ion hóa phân tử sinh học</li>
+                <li>Đứt gãy DNA trực tiếp/gián tiếp</li>
+                <li>Tổn thương có thể sửa chữa hoặc không</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Hiệu ứng</h3>
+            <ul>
+                <li><span class="highlight">Tất định</span>: liều cao → bỏng, rụng tóc</li>
+                <li><span class="highlight">Ngẫu nhiên</span>: ung thư (xác suất tăng theo liều)</li>
+                <li>Rủi ro tích lũy theo tổng liều</li>
+            </ul>
+        </div>
+    </div>
+    <div class="card" style="margin-top: 1rem;">
+        <h3>Nguyên tắc bảo vệ (ALARA)</h3>
+        <p><span class="highlight">A</span>s <span class="highlight">L</span>ow <span class="highlight">A</span>s <span class="highlight">R</span>easonably <span class="highlight">A</span>chievable — liều thấp nhất hợp lý.</p>
+        <ul>
+            <li>Chỉ định chặt chẽ</li>
+            <li>Tối ưu hóa kỹ thuật (kVp, mAs)</li>
+            <li>Che chắn vùng không cần thiết</li>
+            <li>Không chụp thai k
